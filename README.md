@@ -1,107 +1,69 @@
-<div align='center'>
+# NetflixGPT
 
+A Netflix-style movie browsing app built with React. It shows movies from TMDB and has a search box that asks OpenAI's GPT-3.5 for movie suggestions.
 
+## Features
 
-<h1>NetflixGpt</h1>
-<p>The NetflixGpt App is an AI-driven platform that enhances the Netflix experience. It leverages OpenAI's GPT-3.5 model to provide personalized content recommendations .This project is for Netflix enthusiasts seeking a more engaging and customized streaming experience. It empowers users to explore content effortlessly, engage in natural language interactions, and gain a deeper understanding of their favorite shows and movies. Whether you're a seasoned Netflix user or just starting your streaming journey, this app is designed to make your entertainment experience more enjoyable and enriching.</p>
+- Sign up and sign in with email and password (Firebase Authentication)
+- Browse page with a muted trailer playing in the background, plus rows of movies from TMDB
+- GPT search: describe what you want to watch, get five movie names from `gpt-3.5-turbo`, and see matching results from TMDB
+- Interface text in English, Hindi, Spanish, French, Punjabi and Japanese
+- Movie lists are kept in the Redux store, so they are not fetched again if already loaded
 
-[![Project Demo]()](https://youtu.be/cJWigtUCOAg)
+## Tech used
 
+React 18 (Create React App), Redux Toolkit, React Router, Tailwind CSS, Firebase (auth and hosting config), TMDB API, OpenAI API
 
-<h4><a href="https://docs.google.com/document/d/1MRehXp7JD-H75svdetxAA1FSRX53Kw5fxd2pwIscPZE/"> High Level Design </a> <span>  · </span> <a href="https://docs.google.com/document/d/1AYPz0O5CtxGiedfSvLvJaGWHzmupCpC1FrryovQ06p0/edit?usp=sharing"> Low Level Design </a> <span> · </span> <a href="https://github.com/rachitsgh/NetflixGPT/issues"> Report Bug </a> <span> · </span> <a href="https://github.com/rachitsgh/NetflixGPT/issues"> Request Feature </a> </h4>
+## Run it locally
 
-</div>
-
-# :notebook_with_decorative_cover: Table of Contents
-
-- [About the Project](#star2-about-the-project)
-
-- [Contact](#handshake-contact)
-
-## :star2: About the Project
-
-
-
-
-### :dart: Features
-
-- GPT-Search
-- Authentication
-- Internationalisation
-- TMDB API
-- Memoisation
-
-### :art: Color Reference
-
-| Color           | Hex                                                              |
-| --------------- | ---------------------------------------------------------------- |
-| Primary Color   | ![#E50914](https://via.placeholder.com/10/E50914?text=+) #E50914 |
-| Secondary Color | ![#0f0d0e](https://via.placeholder.com/10/0f0d0e?text=+) #0f0d0e |
-| Accent Color    | ![#fcba28](https://via.placeholder.com/10/fcba28?text=+) #fcba28 |
-| Text Color      | ![#fff](https://via.placeholder.com/10/fff?text=+) #fff          |
-
-### :key: Environment Variables
-
-To run this project, you will need to add the following environment variables to your .env file
-
-`OPENAPI_KEY`
-
-`TMDB_KEY`
-
-`IRE_BASE_API_KEY`
-
-## :toolbox: Getting Started
-
-### :bangbang: Prerequisites
-
-- Install Node Js in your computer<a href="https://nodejs.org/en"> Here</a>
-- Setup Firebase <a href="https://firebase.google.com/"> Here</a>
-
-- Get you OpenAI Platform API key<a href="https://platform.openai.com/"> Here</a>
-- Get you TMDB API key<a href="https://developer.themoviedb.org/reference/intro/getting-started"> Here</a>
-
-### :running: Run Locally
-
-Clone the project
+You need Node.js, a [Firebase](https://firebase.google.com/) project with email/password sign-in turned on, a [TMDB](https://developer.themoviedb.org/reference/intro/getting-started) API read access token and an [OpenAI](https://platform.openai.com/) API key.
 
 ```bash
-https://github.com/rachitsgh/NetflixGPT.git
+git clone https://github.com/palkingshuk/netflixgpt.git
+cd netflixgpt/frontend
+npm install
 ```
 
-Go to the project directory
+The app does not read a `.env` file. Set your own values in the code:
 
-```bash
-cd Netflixpt
-```
+| File (in `frontend/src/utils`) | What to set |
+| --- | --- |
+| `constant.js` | `OPEN_AI_KEY`, which is empty by default. GPT search does not work without it. |
+| `constant.js` | The TMDB token after `Bearer` in `API_options` |
+| `firebase.js` | `firebaseConfig` for your Firebase project |
 
-Install dependencies
-
-```bash
-npm i
-```
-
-Start the server
+Then start it:
 
 ```bash
 npm start
 ```
 
+Open http://localhost:3000. Passwords need at least 8 characters with an upper-case letter, a lower-case letter and a digit.
 
+**Do not commit your keys.** OpenAI is called directly from the browser, so anyone who can open a deployed copy can read the key. A public version should call OpenAI from a server.
 
+## Project structure
 
-## :handshake: Contact
+```
+frontend/src/
+  components/   pages and UI parts (login, browse, GPT search)
+  hooks/        fetch movies and trailers from TMDB
+  utils/        Redux slices, Firebase, OpenAI, constants, translations
+```
 
-Rachit Pathak- - rachitpathakk@gmail.com
+## Known limitations
 
+- The "Up Coming Movies" row stays empty because of a typo (`lenght`) in `hooks/useUpcomingMovies.js`.
+- The "Top Rated Movies" row does not load in a production build. The hook returns the fetch function instead of calling it. It can still load in development, where React Strict Mode runs effects twice.
+- GPT search shows no message when a request fails.
+- The Play, More Info and mute buttons, and most of the profile menu, do nothing yet.
 
-# Features
+## Credits
 
-- Header
-- Main Movie
-    - trailor in BackGround
-    - Tittle and description
-    - Movie Suggetion
-        - Movies list * N
-- Netflix gpt
-    - search bar
-    - Movie suggetion
+The original README of this project pointed to [rachitsgh/NetflixGPT](https://github.com/rachitsgh/NetflixGPT) and named Rachit Pathak as the contact. It also had these links:
+
+- [Project demo video](https://youtu.be/cJWigtUCOAg)
+- [High level design](https://docs.google.com/document/d/1MRehXp7JD-H75svdetxAA1FSRX53Kw5fxd2pwIscPZE/)
+- [Low level design](https://docs.google.com/document/d/1AYPz0O5CtxGiedfSvLvJaGWHzmupCpC1FrryovQ06p0/edit?usp=sharing)
+
+This project is not affiliated with Netflix.
